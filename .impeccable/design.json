@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T09:36:00Z",
+  "title": "Design System: Sowmik Shovon Karmakar Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "limestone-canvas": {
+        "role": "neutral",
+        "displayName": "Limestone Canvas",
+        "canonical": "#f2f4f2",
+        "tonalRamp": [
+          "oklch(18% 0.008 155)",
+          "oklch(28% 0.008 155)",
+          "oklch(40% 0.008 155)",
+          "oklch(54% 0.008 155)",
+          "oklch(68% 0.007 155)",
+          "oklch(82% 0.006 155)",
+          "oklch(91% 0.005 155)",
+          "oklch(96% 0.004 155)"
+        ]
+      },
+      "pure-plate": {
+        "role": "neutral",
+        "displayName": "Pure Plate",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(20% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "mineral-muted": {
+        "role": "neutral",
+        "displayName": "Muted Mineral Surface",
+        "canonical": "#e6ebe8",
+        "tonalRamp": [
+          "oklch(18% 0.012 160)",
+          "oklch(28% 0.012 160)",
+          "oklch(40% 0.012 160)",
+          "oklch(54% 0.011 160)",
+          "oklch(68% 0.01 160)",
+          "oklch(81% 0.009 160)",
+          "oklch(90% 0.008 160)",
+          "oklch(94% 0.007 160)"
+        ]
+      },
+      "slate-hover": {
+        "role": "neutral",
+        "displayName": "Slate Hover Surface",
+        "canonical": "#dce3df",
+        "tonalRamp": [
+          "oklch(17% 0.012 160)",
+          "oklch(27% 0.012 160)",
+          "oklch(39% 0.012 160)",
+          "oklch(52% 0.011 160)",
+          "oklch(66% 0.01 160)",
+          "oklch(79% 0.01 160)",
+          "oklch(89% 0.009 160)",
+          "oklch(92% 0.008 160)"
+        ]
+      },
+      "spruce-ink": {
+        "role": "neutral",
+        "displayName": "Deep Spruce Ink",
+        "canonical": "#111815",
+        "tonalRamp": [
+          "oklch(15% 0.014 162)",
+          "oklch(20% 0.014 162)",
+          "oklch(32% 0.012 162)",
+          "oklch(46% 0.01 162)",
+          "oklch(62% 0.009 162)",
+          "oklch(77% 0.007 162)",
+          "oklch(89% 0.005 162)",
+          "oklch(96% 0.004 162)"
+        ]
+      },
+      "granite-text": {
+        "role": "neutral",
+        "displayName": "Granite Slate Text",
+        "canonical": "#37443f",
+        "tonalRamp": [
+          "oklch(17% 0.016 165)",
+          "oklch(26% 0.016 165)",
+          "oklch(37% 0.016 165)",
+          "oklch(49% 0.014 165)",
+          "oklch(63% 0.012 165)",
+          "oklch(77% 0.01 165)",
+          "oklch(89% 0.007 165)",
+          "oklch(96% 0.005 165)"
+        ]
+      },
+      "weathered-ash": {
+        "role": "neutral",
+        "displayName": "Weathered Ash Muted Text",
+        "canonical": "#4e5d57",
+        "tonalRamp": [
+          "oklch(18% 0.016 166)",
+          "oklch(28% 0.016 166)",
+          "oklch(38% 0.016 166)",
+          "oklch(47% 0.016 166)",
+          "oklch(61% 0.014 166)",
+          "oklch(76% 0.011 166)",
+          "oklch(88% 0.008 166)",
+          "oklch(95% 0.005 166)"
+        ]
+      },
+      "signal-cobalt": {
+        "role": "primary",
+        "displayName": "Signal Cobalt",
+        "canonical": "#0f4c81",
+        "tonalRamp": [
+          "oklch(20% 0.075 248)",
+          "oklch(30% 0.095 248)",
+          "oklch(41% 0.11 248)",
+          "oklch(53% 0.115 248)",
+          "oklch(65% 0.105 248)",
+          "oklch(77% 0.085 248)",
+          "oklch(88% 0.05 248)",
+          "oklch(95% 0.02 248)"
+        ]
+      },
+      "signal-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Deep Signal Cobalt",
+        "canonical": "#0b3a63",
+        "tonalRamp": [
+          "oklch(18% 0.07 248)",
+          "oklch(27% 0.085 248)",
+          "oklch(35% 0.095 248)",
+          "oklch(48% 0.105 248)",
+          "oklch(61% 0.1 248)",
+          "oklch(74% 0.08 248)",
+          "oklch(86% 0.045 248)",
+          "oklch(94% 0.02 248)"
+        ]
+      },
+      "ice-cobalt-tint": {
+        "role": "primary",
+        "displayName": "Ice Cobalt Tint",
+        "canonical": "#e3ecf4",
+        "tonalRamp": [
+          "oklch(18% 0.03 245)",
+          "oklch(28% 0.032 245)",
+          "oklch(40% 0.032 245)",
+          "oklch(54% 0.03 245)",
+          "oklch(68% 0.026 245)",
+          "oklch(82% 0.022 245)",
+          "oklch(91% 0.018 245)",
+          "oklch(94% 0.016 245)"
+        ]
+      },
+      "cobalt-tint-ink": {
+        "role": "primary",
+        "displayName": "Cobalt Tint Ink",
+        "canonical": "#0b3a63",
+        "tonalRamp": [
+          "oklch(18% 0.07 248)",
+          "oklch(27% 0.085 248)",
+          "oklch(35% 0.095 248)",
+          "oklch(48% 0.105 248)",
+          "oklch(61% 0.1 248)",
+          "oklch(74% 0.08 248)",
+          "oklch(86% 0.045 248)",
+          "oklch(94% 0.02 248)"
+        ]
+      },
+      "nordic-spruce": {
+        "role": "secondary",
+        "displayName": "Nordic Spruce",
+        "canonical": "#0c644e",
+        "tonalRamp": [
+          "oklch(20% 0.06 168)",
+          "oklch(31% 0.08 168)",
+          "oklch(44% 0.095 168)",
+          "oklch(56% 0.105 168)",
+          "oklch(68% 0.1 168)",
+          "oklch(79% 0.08 168)",
+          "oklch(89% 0.045 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "spruce-status-tint": {
+        "role": "secondary",
+        "displayName": "Spruce Status Tint",
+        "canonical": "#dff2ec",
+        "tonalRamp": [
+          "oklch(19% 0.032 166)",
+          "oklch(29% 0.034 166)",
+          "oklch(42% 0.034 166)",
+          "oklch(55% 0.032 166)",
+          "oklch(69% 0.028 166)",
+          "oklch(82% 0.024 166)",
+          "oklch(91% 0.02 166)",
+          "oklch(95% 0.018 166)"
+        ]
+      },
+      "spruce-status-ink": {
+        "role": "secondary",
+        "displayName": "Spruce Status Ink",
+        "canonical": "#094c3b",
+        "tonalRamp": [
+          "oklch(18% 0.055 168)",
+          "oklch(27% 0.07 168)",
+          "oklch(37% 0.085 168)",
+          "oklch(49% 0.095 168)",
+          "oklch(62% 0.09 168)",
+          "oklch(75% 0.075 168)",
+          "oklch(87% 0.04 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "architectural-hairline": {
+        "role": "neutral",
+        "displayName": "Architectural Hairline",
+        "canonical": "#cfd8d3",
+        "tonalRamp": [
+          "oklch(18% 0.01 160)",
+          "oklch(28% 0.01 160)",
+          "oklch(40% 0.01 160)",
+          "oklch(53% 0.01 160)",
+          "oklch(67% 0.01 160)",
+          "oklch(80% 0.009 160)",
+          "oklch(87% 0.008 160)",
+          "oklch(95% 0.005 160)"
+        ]
+      },
+      "control-stroke": {
+        "role": "neutral",
+        "displayName": "Control Stroke",
+        "canonical": "#6b7a74",
+        "tonalRamp": [
+          "oklch(18% 0.014 165)",
+          "oklch(29% 0.014 165)",
+          "oklch(41% 0.014 165)",
+          "oklch(56% 0.014 165)",
+          "oklch(68% 0.012 165)",
+          "oklch(80% 0.01 165)",
+          "oklch(90% 0.007 165)",
+          "oklch(95% 0.004 165)"
+        ]
+      },
+      "basalt-canvas": {
+        "role": "neutral",
+        "displayName": "Winter Basalt Canvas (Dark)",
+        "canonical": "#0c1114",
+        "tonalRamp": [
+          "oklch(17% 0.012 225)",
+          "oklch(24% 0.012 225)",
+          "oklch(35% 0.012 225)",
+          "oklch(48% 0.01 225)",
+          "oklch(62% 0.009 225)",
+          "oklch(76% 0.007 225)",
+          "oklch(88% 0.005 225)",
+          "oklch(95% 0.003 225)"
+        ]
+      },
+      "carbon-plate": {
+        "role": "neutral",
+        "displayName": "Carbon Plate Surface (Dark)",
+        "canonical": "#131a1e",
+        "tonalRamp": [
+          "oklch(21% 0.014 225)",
+          "oklch(28% 0.014 225)",
+          "oklch(38% 0.013 225)",
+          "oklch(51% 0.011 225)",
+          "oklch(64% 0.01 225)",
+          "oklch(78% 0.008 225)",
+          "oklch(89% 0.005 225)",
+          "oklch(96% 0.003 225)"
+        ]
+      },
+      "basalt-muted": {
+        "role": "neutral",
+        "displayName": "Basalt Muted Surface (Dark)",
+        "canonical": "#1b242a",
+        "tonalRamp": [
+          "oklch(25% 0.016 225)",
+          "oklch(32% 0.016 225)",
+          "oklch(42% 0.015 225)",
+          "oklch(54% 0.013 225)",
+          "oklch(67% 0.011 225)",
+          "oklch(79% 0.008 225)",
+          "oklch(89% 0.006 225)",
+          "oklch(96% 0.003 225)"
+        ]
+      },
+      "basalt-hover": {
+        "role": "neutral",
+        "displayName": "Basalt Slate Hover (Dark)",
+        "canonical": "#232f37",
+        "tonalRamp": [
+          "oklch(20% 0.018 225)",
+          "oklch(30% 0.018 225)",
+          "oklch(41% 0.017 225)",
+          "oklch(53% 0.015 225)",
+          "oklch(66% 0.012 225)",
+          "oklch(79% 0.009 225)",
+          "oklch(89% 0.006 225)",
+          "oklch(96% 0.003 225)"
+        ]
+      },
+      "frost-ink": {
+        "role": "neutral",
+        "displayName": "Frost White Ink (Dark)",
+        "canonical": "#eef3f1",
+        "tonalRamp": [
+          "oklch(18% 0.008 165)",
+          "oklch(28% 0.008 165)",
+          "oklch(40% 0.008 165)",
+          "oklch(54% 0.008 165)",
+          "oklch(68% 0.007 165)",
+          "oklch(82% 0.006 165)",
+          "oklch(91% 0.005 165)",
+          "oklch(96% 0.004 165)"
+        ]
+      },
+      "pale-mineral": {
+        "role": "neutral",
+        "displayName": "Pale Mineral Text (Dark)",
+        "canonical": "#c1ccc7",
+        "tonalRamp": [
+          "oklch(18% 0.012 165)",
+          "oklch(28% 0.012 165)",
+          "oklch(40% 0.012 165)",
+          "oklch(54% 0.011 165)",
+          "oklch(68% 0.01 165)",
+          "oklch(83% 0.01 165)",
+          "oklch(91% 0.007 165)",
+          "oklch(96% 0.004 165)"
+        ]
+      },
+      "nordic-mist": {
+        "role": "neutral",
+        "displayName": "Nordic Mist Muted Text (Dark)",
+        "canonical": "#96a59e",
+        "tonalRamp": [
+          "oklch(18% 0.014 165)",
+          "oklch(28% 0.014 165)",
+          "oklch(40% 0.014 165)",
+          "oklch(54% 0.014 165)",
+          "oklch(70% 0.014 165)",
+          "oklch(81% 0.011 165)",
+          "oklch(90% 0.007 165)",
+          "oklch(96% 0.004 165)"
+        ]
+      },
+      "arctic-cobalt": {
+        "role": "primary",
+        "displayName": "Arctic Cobalt (Dark)",
+        "canonical": "#6cb4ee",
+        "tonalRamp": [
+          "oklch(22% 0.065 242)",
+          "oklch(34% 0.085 242)",
+          "oklch(46% 0.1 242)",
+          "oklch(58% 0.11 242)",
+          "oklch(74% 0.105 242)",
+          "oklch(82% 0.08 242)",
+          "oklch(90% 0.045 242)",
+          "oklch(96% 0.02 242)"
+        ]
+      },
+      "arctic-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Bright Arctic Cobalt (Dark)",
+        "canonical": "#8cc7f5",
+        "tonalRamp": [
+          "oklch(22% 0.06 242)",
+          "oklch(34% 0.08 242)",
+          "oklch(47% 0.095 242)",
+          "oklch(60% 0.105 242)",
+          "oklch(72% 0.095 242)",
+          "oklch(80% 0.085 242)",
+          "oklch(89% 0.05 242)",
+          "oklch(95% 0.02 242)"
+        ]
+      },
+      "midnight-cobalt-tint": {
+        "role": "primary",
+        "displayName": "Midnight Cobalt Tint (Dark)",
+        "canonical": "#172b3b",
+        "tonalRamp": [
+          "oklch(18% 0.035 240)",
+          "oklch(28% 0.042 240)",
+          "oklch(39% 0.042 240)",
+          "oklch(52% 0.04 240)",
+          "oklch(66% 0.034 240)",
+          "oklch(79% 0.026 240)",
+          "oklch(89% 0.016 240)",
+          "oklch(96% 0.008 240)"
+        ]
+      },
+      "ice-sky-ink": {
+        "role": "primary",
+        "displayName": "Ice Sky Tint Ink (Dark)",
+        "canonical": "#9fd2fa",
+        "tonalRamp": [
+          "oklch(22% 0.055 240)",
+          "oklch(34% 0.075 240)",
+          "oklch(46% 0.09 240)",
+          "oklch(59% 0.095 240)",
+          "oklch(72% 0.09 240)",
+          "oklch(84% 0.075 240)",
+          "oklch(91% 0.04 240)",
+          "oklch(96% 0.018 240)"
+        ]
+      },
+      "aurora-spruce": {
+        "role": "secondary",
+        "displayName": "Aurora Spruce (Dark)",
+        "canonical": "#4ad295",
+        "tonalRamp": [
+          "oklch(22% 0.065 158)",
+          "oklch(34% 0.085 158)",
+          "oklch(47% 0.11 158)",
+          "oklch(61% 0.125 158)",
+          "oklch(76% 0.135 158)",
+          "oklch(85% 0.1 158)",
+          "oklch(91% 0.055 158)",
+          "oklch(96% 0.02 158)"
+        ]
+      },
+      "deep-spruce-tint": {
+        "role": "secondary",
+        "displayName": "Deep Spruce Status Tint (Dark)",
+        "canonical": "#122d25",
+        "tonalRamp": [
+          "oklch(19% 0.035 166)",
+          "oklch(28% 0.042 166)",
+          "oklch(39% 0.044 166)",
+          "oklch(52% 0.04 166)",
+          "oklch(66% 0.034 166)",
+          "oklch(79% 0.026 166)",
+          "oklch(89% 0.016 166)",
+          "oklch(96% 0.008 166)"
+        ]
+      },
+      "mint-spruce-ink": {
+        "role": "secondary",
+        "displayName": "Mint Spruce Status Ink (Dark)",
+        "canonical": "#6ee7b7",
+        "tonalRamp": [
+          "oklch(22% 0.06 160)",
+          "oklch(34% 0.08 160)",
+          "oklch(47% 0.105 160)",
+          "oklch(61% 0.12 160)",
+          "oklch(75% 0.125 160)",
+          "oklch(84% 0.11 160)",
+          "oklch(91% 0.06 160)",
+          "oklch(96% 0.02 160)"
+        ]
+      },
+      "basalt-hairline": {
+        "role": "neutral",
+        "displayName": "Basalt Hairline (Dark)",
+        "canonical": "#243038",
+        "tonalRamp": [
+          "oklch(20% 0.018 228)",
+          "oklch(30% 0.018 228)",
+          "oklch(41% 0.017 228)",
+          "oklch(53% 0.015 228)",
+          "oklch(66% 0.012 228)",
+          "oklch(79% 0.009 228)",
+          "oklch(89% 0.006 228)",
+          "oklch(96% 0.003 228)"
+        ]
+      },
+      "dark-control-stroke": {
+        "role": "neutral",
+        "displayName": "Dark Control Stroke",
+        "canonical": "#5a6b75",
+        "tonalRamp": [
+          "oklch(20% 0.02 225)",
+          "oklch(31% 0.02 225)",
+          "oklch(42% 0.02 225)",
+          "oklch(52% 0.02 225)",
+          "oklch(65% 0.016 225)",
+          "oklch(78% 0.012 225)",
+          "oklch(88% 0.008 225)",
+          "oklch(95% 0.004 225)"
+        ]
+      },
+      "dark-button-ink": {
+        "role": "neutral",
+        "displayName": "Dark Primary Button Ink",
+        "canonical": "#09131c",
+        "tonalRamp": [
+          "oklch(17% 0.022 242)",
+          "oklch(27% 0.022 242)",
+          "oklch(39% 0.02 242)",
+          "oklch(52% 0.018 242)",
+          "oklch(65% 0.015 242)",
+          "oklch(78% 0.011 242)",
+          "oklch(89% 0.007 242)",
+          "oklch(96% 0.003 242)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 headline only; balanced line breaks via text-balance."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary section headings (H2) with tight architectural tracking."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card titles, skill domain headings, matrix tile titles, and header wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form narrative copy and card descriptions constrained to 65ch max line length."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "JetBrains Mono reserved strictly for stack chips, skill tags, dates, counters, and domain counts with tabular-nums."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Applied only on ProjectCard hover paired with -2px vertical translate."
+      },
+      {
+        "name": "skip-focus",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Elevates the keyboard skip-to-content link when focused."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-plate",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Snappy architectural easing for ProjectCard hover lift (200ms) and unclipped preview zoom (300ms)."
+      },
+      {
+        "name": "spring-indicator",
+        "value": "type: spring, stiffness: 380, damping: 32",
+        "purpose": "Shared layoutId underline in desktop nav and active tint in Project/Skill filter pills."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Respects prefers-reduced-motion via MotionConfig reducedMotion='user', useReducedMotion(), and CSS media query."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container-portfolio", "value": "72rem" },
+      { "name": "container-cv", "value": "56rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action CTA filled with Signal Cobalt (#0f4c81 light / #6cb4ee dark) and 44px minimum height.",
+      "html": "<a href=\"#contact\" class=\"ds-btn-primary\"><span>Contact me</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; background: var(--accent-primary, #0f4c81); color: #ffffff; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: var(--accent-primary-hover, #0b3a63); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 2px; } :root.dark .ds-btn-primary { color: #09131c; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered surface plate action for Web CV, PDF download, print, and GitHub links.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/></svg><span>View Web CV</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-control, #6b7a74); background: var(--bg-surface, #ffffff); color: var(--text-primary, #111815); font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: var(--bg-surface-hover, #dce3df); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 2px; }"
+    },
+    {
+      "name": "Domain Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Category filter button with aria-pressed state and tabular-nums JetBrains Mono count.",
+      "html": "<div style=\"display:flex;gap:10px;flex-wrap:wrap;\"><button type=\"button\" class=\"ds-filter-pill ds-filter-pill-active\" aria-pressed=\"true\"><span>All</span><span class=\"ds-filter-count\">9</span></button><button type=\"button\" class=\"ds-filter-pill\" aria-pressed=\"false\"><span>Cloud &amp; DevOps</span><span class=\"ds-filter-count\">3</span></button></div>",
+      "css": ".ds-filter-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-control, #6b7a74); background: var(--bg-surface, #ffffff); color: var(--text-secondary, #37443f); font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-filter-pill:hover { background: var(--bg-surface-hover, #dce3df); color: var(--text-primary, #111815); } .ds-filter-pill-active { border-color: var(--accent-primary, #0f4c81); background: var(--accent-tint, #e3ecf4); color: var(--accent-tint-ink, #0b3a63); } .ds-filter-pill-active:hover { background: var(--accent-tint, #e3ecf4); color: var(--accent-tint-ink, #0b3a63); } .ds-filter-pill:focus-visible { outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 2px; } .ds-filter-count { font-family: var(--font-mono, monospace); font-size: 0.75rem; font-variant-numeric: tabular-nums; opacity: 0.9; }"
+    },
+    {
+      "name": "Availability Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Hero availability indicator pairing Nordic Spruce status dot and Spruce Status Tint surface.",
+      "html": "<div class=\"ds-status-badge\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span><span>Tampere, Finland · MSc at LUT University · Open to Finland &amp; EU roles</span></div>",
+      "css": ".ds-status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--status-tint, #dff2ec); color: var(--status-tint-ink, #094c3b); font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.75rem; font-weight: 500; } .ds-status-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; background: var(--accent-secondary, #0c644e); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Single-row 56px sticky architectural rule bar with wordmark, section links, CV route, and ThemeSwitch.",
+      "html": "<header class=\"ds-nav\"><a href=\"#home\" class=\"ds-nav-brand\">Sowmik Shovon Karmakar</a><nav class=\"ds-nav-links\" aria-label=\"Primary navigation\"><a href=\"#home\" class=\"ds-nav-link ds-nav-link-active\">Home</a><a href=\"#projects\" class=\"ds-nav-link\">Projects</a><a href=\"#skills\" class=\"ds-nav-link\">Skills</a><a href=\"#cv\" class=\"ds-nav-link\">CV</a><button type=\"button\" class=\"ds-theme-btn\" aria-label=\"Toggle theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 24px; border-bottom: 1px solid var(--border-subtle, #cfd8d3); background: var(--bg-canvas, #f2f4f2); color: var(--text-primary, #111815); } .ds-nav-brand { font-family: var(--font-display, system-ui, sans-serif); font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; color: inherit; text-decoration: none; white-space: nowrap; } .ds-nav-brand:hover { color: var(--accent-primary, #0f4c81); } .ds-nav-links { display: flex; align-items: center; gap: 4px; } .ds-nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary, #37443f); text-decoration: none; } .ds-nav-link:hover { color: var(--text-primary, #111815); } .ds-nav-link-active { color: var(--accent-primary, #0f4c81); } .ds-nav-link-active::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 2px; border-radius: 9999px; background: var(--accent-primary, #0f4c81); } .ds-theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--border-control, #6b7a74); background: var(--bg-surface, #ffffff); color: var(--text-primary, #111815); cursor: pointer; } .ds-theme-btn:hover { background: var(--bg-surface-hover, #dce3df); } .ds-nav-link:focus-visible, .ds-nav-brand:focus-visible, .ds-theme-btn:focus-visible { outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Dossier Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat-at-rest project plate with unclipped 16:10 inset well, category badge, monospace stack chips, and hover elevation.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-well\"><div class=\"ds-card-frame\"><span>16:10 Unclipped Architecture Diagram</span></div></div><div class=\"ds-card-body\"><span class=\"ds-cat-badge\">Cloud &amp; DevOps</span><h3 class=\"ds-card-title\">Azure Cloud Platform IaC</h3><p class=\"ds-card-desc\">Multi-environment AKS cluster provisioned with modular Terraform and automated security scanning.</p><ul class=\"ds-tag-list\"><li class=\"ds-tag\">Terraform</li><li class=\"ds-tag\">Azure AKS</li><li class=\"ds-tag\">Trivy</li></ul></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 420px; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--bg-surface, #ffffff); transition: border-color 200ms cubic-bezier(0.22,1,0.36,1), box-shadow 200ms cubic-bezier(0.22,1,0.36,1), transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-card:hover { border-color: var(--border-control, #6b7a74); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); transform: translateY(-2px); } .ds-card-well { aspect-ratio: 16 / 10; padding: 10px; border-bottom: 1px solid var(--border-subtle, #cfd8d3); background: var(--bg-surface-muted, #e6ebe8); } .ds-card-frame { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 6px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--bg-surface, #ffffff); color: var(--text-muted, #4e5d57); font-family: var(--font-mono, monospace); font-size: 0.75rem; } .ds-card-body { padding: 20px 24px 24px; } .ds-cat-badge { display: inline-flex; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--accent-tint, #e3ecf4); color: var(--accent-tint-ink, #0b3a63); font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.75rem; font-weight: 500; } .ds-card-title { margin: 12px 0 0; font-family: var(--font-display, system-ui, sans-serif); font-size: 1.25rem; font-weight: 600; color: var(--text-primary, #111815); } .ds-card-desc { margin: 8px 0 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary, #37443f); } .ds-tag-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; } .ds-tag { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--bg-surface-muted, #e6ebe8); color: var(--text-secondary, #37443f); font-family: var(--font-mono, monospace); font-size: 0.75rem; }"
+    },
+    {
+      "name": "Discipline Matrix Grid",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Sharp 0px-radius 4-column hairline grid linking directly to the four engineering and product domains.",
+      "html": "<div class=\"ds-matrix\"><button type=\"button\" class=\"ds-matrix-cell\"><div class=\"ds-matrix-top\"><span class=\"ds-matrix-title\">Cloud &amp; DevOps</span><svg class=\"ds-matrix-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></div><p class=\"ds-matrix-desc\">Azure AKS, Terraform IaC, AWS, Docker, Kubernetes, ArgoCD.</p></button><button type=\"button\" class=\"ds-matrix-cell\"><div class=\"ds-matrix-top\"><span class=\"ds-matrix-title\">Product &amp; MSc LUT</span><svg class=\"ds-matrix-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></div><p class=\"ds-matrix-desc\">Software Product Management and Business at LUT University.</p></button></div>",
+      "css": ".ds-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--border-subtle, #cfd8d3); background: var(--border-subtle, #cfd8d3); } .ds-matrix-cell { display: flex; flex-direction: column; justify-content: space-between; min-height: 44px; padding: 20px; border: 0; border-radius: 0; background: var(--bg-surface, #ffffff); text-align: left; cursor: pointer; transition: background-color 150ms ease; } .ds-matrix-cell:hover { background: var(--bg-surface-hover, #dce3df); } .ds-matrix-cell:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 2px; } .ds-matrix-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .ds-matrix-title { font-family: var(--font-display, system-ui, sans-serif); font-size: 1rem; font-weight: 600; color: var(--text-primary, #111815); transition: color 150ms ease; } .ds-matrix-cell:hover .ds-matrix-title { color: var(--accent-primary, #0f4c81); } .ds-matrix-icon { flex-shrink: 0; color: var(--text-muted, #4e5d57); transition: transform 150ms ease, color 150ms ease; } .ds-matrix-cell:hover .ds-matrix-icon { color: var(--accent-primary, #0f4c81); transform: translate(2px, -2px); } .ds-matrix-desc { margin: 8px 0 0; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary, #37443f); }"
+    },
+    {
+      "name": "Contact Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Recessed mineral canvas input field with 1px control border and 2px Signal Cobalt focus ring.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\" class=\"ds-label\">Your email</label><input id=\"ds-email\" type=\"email\" placeholder=\"name@example.com\" class=\"ds-input\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-label { font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; color: var(--text-primary, #111815); } .ds-input { min-height: 44px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-control, #6b7a74); background: var(--bg-canvas, #f2f4f2); color: var(--text-primary, #111815); font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.875rem; transition: border-color 150ms ease; } .ds-input::placeholder { color: var(--text-muted, #4e5d57); } .ds-input:focus { border-color: var(--accent-primary, #0f4c81); outline: 2px solid var(--accent-primary, #0f4c81); outline-offset: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nordic Engineering Blueprint & Dossier",
+    "overview": "This design system structures a personal engineering portfolio and web curriculum vitae as a calm, Nordic architectural dossier. Rather than relying on ambient gradients, floating glass pills, or dark-only neon accents, every view sits on a mineral canvas separated from crisp surface plates by 1px hairline rules. Both `/` and `/cv` share one visual grammar so hiring managers can scan repositories, verify technical skills, and export an A4-ready resume without visual friction.\n\nThe layout gives equal structural weight to four disciplines—Cloud & DevOps, Software Product Management, QA Test Automation, and Full-Stack & IoT—while keeping evidence intact. Screenshots and architectural diagrams sit unclipped inside inset plates, dates and counts align cleanly in tabular monospace, and high-contrast Light and Dark themes maintain clarity across desktop screening, mobile review, and print output.",
+    "keyCharacteristics": [
+      "Mineral Light (#f2f4f2) and Winter Basalt Dark (#0c1114) canvases paired with crisp surface plates (#ffffff / #131a1e) and 1px hairline dividers (#cfd8d3 / #243038).",
+      "Signal Cobalt (#0f4c81 / #6cb4ee) dedicated exclusively to interactive focus, primary actions, active navigation, and text links, paired with Nordic Spruce (#0c644e / #4ad295) for availability and work-experience status.",
+      "Strict typographic separation across Schibsted Grotesk headings, Source Sans 3 prose (65ch max measure), and JetBrains Mono reserved strictly for stack tags, dates, counters, and domain tallies.",
+      "Unclipped 16:10 inset screenshot plates (object-contain) and a sharp 4:5 portrait dossier plate (0px outer radius).",
+      "Full A4 print stylesheet (12mm 14mm margins) that forces the Light surface palette and strips interactive navigation chrome."
+    ],
+    "rules": [
+      {
+        "name": "The Polarity Parity Rule",
+        "body": "Every semantic CSS custom property (--bg-*, --text-*, --accent-*, --status-*, --border-*) defines an explicit Light and Dark pair in :root and html.dark; pre-hydration script injection applies html.dark before paint, and @media print resets all tokens back to Light ink on pure white (#ffffff).",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Restraint Rule",
+        "body": "Spruce green (--accent-secondary / --status-tint) is reserved strictly for availability, Work/Experience classification, and form confirmation—never for decorative icons or primary CTAs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monospace Metadata Rule",
+        "body": "JetBrains Mono is used strictly for technology stack tags, skill items, chronological dates, domain counts, and character counters (tabular-nums). Navigation links, category badges, mailto: addresses, and prose never use monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Static panels, timeline rows, and CV sheets carry zero box shadows; elevation appears only on interactive ProjectCard hover or focused skip-link overlays.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Unclipped Plate Framing Rule",
+        "body": "Project media sits inside an aspect-[16/10] mineral well (--bg-surface-muted) with 10px (p-2.5) padding and an inner 6px-radius framed surface (--border-subtle, --bg-surface). Images render with object-contain (never tilted, cropped, or obscured) and apply dark:brightness-95 to reduce white-diagram glare in Dark mode, scaling smoothly to 1.02 on hover when motion is allowed. The portrait uses aspect-[4/5] object-cover object-top inside an unrounded 8px-padded plate with a hairline-separated caption footer.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do frame all project screenshots inside the aspect-[16/10] inset mineral plate with object-contain and dark:brightness-95 so architectural diagrams remain unclipped and glare-free.",
+      "Do enforce 44px (min-h-11) minimum hit targets and 2px --accent-primary :focus-visible outlines on every button, link, filter pill, and form control.",
+      "Do pair Light and Dark CSS variables identically across :root and html.dark, maintaining >= 4.5:1 contrast for text and >= 3:1 for borders/controls, while forcing the Light palette in @media print.",
+      "Do respect prefers-reduced-motion through MotionConfig reducedMotion='user', useReducedMotion(), motion-safe: utilities, and CSS 0.01ms animation/transition overrides.",
+      "Do reserve JetBrains Mono with tabular-nums exclusively for stack chips, skill pills, dates, counts, and character tallies."
+    ],
+    "donts": [
+      "Don't introduce ambient glow blobs, floating glassmorphism pill headers, tilted/cropped image frames, or dark-only neon accents.",
+      "Don't use font-mono for navigation links, prose, category/type badges, or mailto: contact links.",
+      "Don't apply box shadows to static surface cards, timeline rows, or the /cv dossier sheet; keep elevation flat at rest.",
+      "Don't let the mobile header wrap across two rows or overflow horizontally; keep the compact wordmark, CV shortcut, 44px menu button, and inline ThemeSwitch on a single 56px row."
+    ]
+  }
+}
