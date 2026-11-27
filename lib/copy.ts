@@ -1,20 +1,23 @@
-import type { ProjectCategory, SkillCategory, EducationEntryType } from "./data";
+import {
+  profile,
+  type EducationEntryType,
+  type ProjectCategory,
+  type SkillCategory,
+} from "./data";
 
 export const siteMetadata = {
-  title: "Sowmik Shovon Karmakar | Software, DevOps & QA Engineer",
-  description:
-    "Portfolio of Sowmik Shovon Karmakar in Tampere, Finland. Covers Cloud & DevOps, Software Product Management (MSc at LUT University), QA Test Automation, and Full-Stack Engineering.",
+  title: `${profile.name} | Software, DevOps & QA Engineer`,
+  description: `Portfolio of ${profile.name} in ${profile.location}. Covers Cloud & DevOps, Software Product Management (MSc at LUT University), QA Test Automation, and Full-Stack Engineering.`,
 } as const;
 
 export const cvMetadata = {
-  title: "CV | Sowmik Shovon Karmakar",
-  description:
-    "Curriculum vitae for Sowmik Shovon Karmakar in Tampere, Finland. Covers Cloud & DevOps, MSc in Software Product Management and Business at LUT University, QA Test Automation, and Full-Stack Engineering.",
+  title: `CV | ${profile.name}`,
+  description: `Curriculum vitae for ${profile.name} in ${profile.location}. Covers Cloud & DevOps, MSc in Software Product Management and Business at LUT University, QA Test Automation, and Full-Stack Engineering.`,
 } as const;
 
 export const headerCopy = {
-  wordmark: "Sowmik Shovon Karmakar",
-  shortWordmark: "Sowmik S. Karmakar",
+  wordmark: profile.name,
+  shortWordmark: profile.shortName,
   skipToContent: "Skip to main content",
   navAriaLabel: "Primary navigation",
   cvLinkLabel: "CV",
@@ -66,22 +69,21 @@ export const domainPillars: readonly DomainPillar[] = [
 ] as const;
 
 export const heroCopy = {
-  statusBadge:
-    "Tampere, Finland · MSc at LUT University · Open to Finland & EU roles",
-  name: "Sowmik Shovon Karmakar",
+  statusBadge: `${profile.location} · MSc at LUT University · Open to Finland & EU roles`,
+  name: profile.name,
   roleTitle: "Cloud, DevOps, QA Automation & Full-Stack Engineer",
   summary:
     "I am an MSc student in Software Product Management and Business at LUT University in Finland. Across internships and engineering projects, I have worked on Azure and Terraform infrastructure, CI/CD pipelines, automated test frameworks, and full-stack TypeScript applications.",
-  portraitAlt: "Portrait of Sowmik Shovon Karmakar",
-  portraitLocation: "Tampere, Finland",
+  portraitAlt: `Portrait of ${profile.name}`,
+  portraitLocation: profile.location,
   portraitDegree: "LUT University · MSc 2026 - 2028",
   primaryCta: "Contact me",
   webCvCta: "View Web CV",
   downloadCvCta: "Download PDF",
   linkedinLabel: "LinkedIn profile",
   githubLabel: "GitHub profile",
-  linkedinUrl: "https://linkedin.com/in/sowmikshovon",
-  githubUrl: "https://github.com/sowmikshovon",
+  linkedinUrl: profile.linkedin,
+  githubUrl: profile.github,
   matrixAriaLabel: "Core engineering and product disciplines",
 } as const;
 
@@ -136,9 +138,8 @@ export const educationCopy = {
 export const contactCopy = {
   heading: "Contact",
   lead: "Send a message with this form or write directly to",
-  email: "sowmikshovon@gmail.com",
-  availabilityNote:
-    "Based in Tampere, Finland. Open to full-time DevOps, Cloud, QA Automation, Product, and Software Engineering roles in Finland and the EU.",
+  email: profile.email,
+  availabilityNote: `Based in ${profile.location}. Open to full-time DevOps, Cloud, QA Automation, Product, and Software Engineering roles in Finland and the EU.`,
   emailLabel: "Your email",
   emailPlaceholder: "name@example.com",
   messageLabel: "Your message",
@@ -149,8 +150,8 @@ export const contactCopy = {
   validationEmailError: "Please enter a valid email address.",
   validationMessageError:
     "Message must not be empty or exceed 5,000 characters.",
-  genericSendError:
-    "Unable to send message right now. Please try again later or email sowmikshovon@gmail.com directly.",
+  rateLimitError: `Too many messages sent recently. Please try again later or email ${profile.email} directly.`,
+  genericSendError: `Unable to send message right now. Please try again later or email ${profile.email} directly.`,
 } as const;
 
 export const footerCopy = {
@@ -158,7 +159,7 @@ export const footerCopy = {
   downloadCvLabel: "Download CV (PDF)",
   githubLabel: "GitHub",
   linkedinLabel: "LinkedIn",
-  copyright: "© 2026 Sowmik Shovon Karmakar.",
+  copyright: `© 2026 ${profile.name}.`,
   techNoteLabel: "About this site:",
   techNoteBody:
     "Built with Next.js 16 (App Router and Server Actions), React 19, TypeScript, Tailwind CSS v4, Framer Motion, React Email, Resend, and Vercel.",

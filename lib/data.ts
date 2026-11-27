@@ -3,10 +3,21 @@ import devops1 from "@/public/devops-pipeline.webp";
 import acquisitionsApiImg from "@/public/acquisitions-api-devops.png";
 import testAutomationQaImg from "@/public/test-automation-qa.png";
 import spotifycloneImg from "@/public/spotifyclone.png";
-import advportImg from "@/public/advport.png";
-import flutterapp from "@/public/parkingappiot.jpg";
-import animevault from "@/public/anime_vault.png";
+import advportImg from "@/public/advport.webp";
+import flutterapp from "@/public/parkingappiot.webp";
+import animevault from "@/public/anime_vault.webp";
 import terportImg from "@/public/terport.png";
+
+export const profile = {
+  name: "Sowmik Shovon Karmakar",
+  shortName: "Sowmik S. Karmakar",
+  email: "sowmikshovon@gmail.com",
+  location: "Tampere, Finland",
+  linkedin: "https://linkedin.com/in/sowmikshovon",
+  linkedinDisplay: "linkedin.com/in/sowmikshovon",
+  github: "https://github.com/sowmikshovon",
+  githubDisplay: "github.com/sowmikshovon",
+} as const;
 
 export const links = [
   {
@@ -231,54 +242,6 @@ export const projectsData = [
 export type ProjectItem = (typeof projectsData)[number];
 export type ProjectCategory = ProjectItem["category"];
 
-export const skillsData = [
-  "Terraform",
-  "Azure",
-  "AKS",
-  "AWS",
-  "Docker",
-  "Kubernetes",
-  "ArgoCD",
-  "GitHub Actions",
-  "Jenkins",
-  "CI/CD",
-  "Linux",
-  "Bash",
-  "Ansible",
-  "SonarQube",
-  "Trivy",
-  "OWASP",
-  "Git",
-  "Python",
-  "Java",
-  "Selenium",
-  "BDD",
-  "TestNG",
-  "JUnit",
-  "Allure",
-  "Maven",
-  "REST Assured",
-  "Jest",
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Node.js",
-  "Express.js",
-  "JavaScript",
-  "Tailwind CSS",
-  "Bootstrap",
-  "Framer Motion",
-  "PostgreSQL",
-  "MongoDB",
-  "Supabase",
-  "MySQL",
-  "Firebase",
-  "Flutter",
-  "Dart",
-  "IoT",
-  "Arduino",
-] as const;
-
 export const skillCategories = {
   "Cloud & DevOps": [
     "Terraform",
@@ -337,10 +300,9 @@ export const skillCategories = {
 
 export type SkillCategory = keyof typeof skillCategories;
 
+export const skillsData = Object.values(skillCategories).flat();
+
 export const cvConfig = {
-  externalUrl:
-    process.env.NEXT_PUBLIC_CV_URL ||
-    "https://drive.google.com/file/d/10Eeuk0-Sefn8RYVn4oB3ggZg-BI24QRs/view?usp=drive_link",
   fallbackLocalPath: "/SowmikShovonKarmakarCV.pdf",
   downloadFilename: "Sowmik_Shovon_Karmakar_CV.pdf",
   lastUpdated: "November 2026",

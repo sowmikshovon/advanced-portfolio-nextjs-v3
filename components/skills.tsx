@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import FilterBar from "@/components/filter-bar";
 import SectionHeading from "@/components/section-heading";
 import {
   skillCategories,
@@ -12,11 +12,10 @@ import { skillsCopy } from "@/lib/copy";
 import { useSectionInView } from "@/lib/hooks";
 
 export default function Skills() {
-  const { ref } = useSectionInView("Skills", 0.3);
+  const { ref } = useSectionInView("Skills");
   const [selectedCategory, setSelectedCategory] = useState<
     "All" | SkillCategory
   >("All");
-  const shouldReduceMotion = useReducedMotion();
 
   const counts = useMemo(() => {
     const tally: Record<"All" | SkillCategory, number> = {
@@ -51,51 +50,14 @@ export default function Skills() {
         {skillsCopy.heading}
       </SectionHeading>
 
-      <div
-        role="group"
-        aria-label={skillsCopy.filterAriaLabel}
-        className="mb-8 flex flex-wrap items-center gap-2.5"
-      >
-        {skillsCopy.filters.map((filter) => {
-          const isActive = selectedCategory === filter;
-          return (
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => setSelectedCategory(filter)}
-              className={`relative inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
-                isActive
-                  ? "border-[var(--accent-primary)] bg-[var(--bg-surface)] text-[var(--accent-tint-ink)]"
-                  : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="activeSkillFilter"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 380, damping: 32 }
-                  }
-                  className="absolute inset-0 rounded-[7px] bg-[var(--accent-tint)]"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="relative z-10">{filter}</span>
-              <span
-                className={`relative z-10 font-mono text-xs tabular-nums ${
-                  isActive
-                    ? "text-[var(--accent-tint-ink)]"
-                    : "text-[var(--text-muted)]"
-                }`}
-              >
-                {counts[filter]}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <FilterBar
+        ariaLabel={skillsCopy.filterAriaLabel}
+        options={skillsCopy.filters}
+        active={selectedCategory}
+        counts={counts}
+        layoutId="activeSkillFilter"
+        onSelect={setSelectedCategory}
+      />
 
       <div
         className={

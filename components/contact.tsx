@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import toast from "react-hot-toast";
 import { AlertCircle, CheckCircle2, Mail } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
 import SubmitBtn from "@/components/submit-btn";
@@ -17,33 +16,39 @@ type FeedbackState = {
 const MAX_MESSAGE_LENGTH = 5000;
 
 export default function Contact() {
-  const { ref } = useSectionInView("Contact", 0.35);
+  const { ref } = useSectionInView("Contact");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [feedback, setFeedback] = useState<FeedbackState>(null);
   const [isPending, startTransition] = useTransition();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isPending) return;
     setFeedback(null);
 
     const formData = new FormData();
     formData.set("senderEmail", senderEmail);
     formData.set("message", message);
+    formData.set("website", website);
 
     startTransition(async () => {
-      const result = await sendEmail(formData);
+      try {
+        const result = await sendEmail(formData);
 
-      if (result?.error) {
-        setFeedback({ type: "error", text: result.error });
-        toast.error(result.error);
-        return;
+        if (result?.error) {
+          setFeedback({ type: "error", text: result.error });
+          return;
+        }
+
+        setFeedback({ type: "success", text: contactCopy.successToast });
+        setSenderEmail("");
+        setMessage("");
+        setWebsite("");
+      } catch {
+        setFeedback({ type: "error", text: contactCopy.genericSendError });
       }
-
-      setFeedback({ type: "success", text: contactCopy.successToast });
-      toast.success(contactCopy.successToast);
-      setSenderEmail("");
-      setMessage("");
     });
   };
 
@@ -83,6 +88,19 @@ export default function Contact() {
           onSubmit={handleSubmit}
           className="space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
         >
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           <div>
             <label
               htmlFor="senderEmail"

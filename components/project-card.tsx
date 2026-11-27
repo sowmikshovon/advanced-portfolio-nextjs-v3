@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { GitHubIcon } from "@/components/brand-icons";
 import type { ProjectItem } from "@/lib/data";
 import { projectsCopy } from "@/lib/copy";
 
@@ -69,7 +69,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             aria-label={`${title} ${projectsCopy.githubAriaSuffix}`}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
           >
-            <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <GitHubIcon className="h-4 w-4 shrink-0" />
             <span>{projectsCopy.githubLabel}</span>
           </a>
 

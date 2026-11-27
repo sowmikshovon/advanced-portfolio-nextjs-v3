@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4 (`@tailwindcss/postcss`), Framer Motion, Resend + React Email (`@react-email/render`), React Hot Toast, React Intersection Observer, deployed for web with A4 print CSS support for `/cv`.
+Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4 (`@tailwindcss/postcss`), Framer Motion, Resend + React Email (`@react-email/render`), deployed for web with A4 print CSS support for `/cv`.
 
 ## Users
 
@@ -34,7 +34,7 @@ Unlike generic single-track developer portfolios or abstract resume sites, this 
 ## Operating Context
 
 - Recruiters and engineering managers review candidates on desktop monitors during screening and on mobile devices from LinkedIn or email links, often comparing multiple candidates under time pressure.
-- Hiring teams in Finland and the EU expect direct access to GitHub source repositories, live demos where hosted, a scannable web CV (`/cv`), an A4-formatted print stylesheet, and a direct downloadable PDF (`/api/cv` resolving to `NEXT_PUBLIC_CV_URL` or `/SowmikShovonKarmakarCV.pdf`).
+- Hiring teams in Finland and the EU expect direct access to GitHub source repositories, live demos where hosted, a scannable web CV (`/cv`), an A4-formatted print stylesheet, and a direct downloadable PDF (`/api/cv` resolving to `CV_URL` or `/SowmikShovonKarmakarCV.pdf`).
 - Light and dark reading environments are supported across both `/` and `/cv` with persisted user preference and system-preference fallback.
 
 ## Capabilities and Constraints
@@ -44,7 +44,7 @@ Unlike generic single-track developer portfolios or abstract resume sites, this 
   - 45 unique skills grouped across 4 categories (`Cloud & DevOps`, `QA & Test Automation`, `Backend & Databases`, `Frontend & Product`) with category filtering.
   - 6 reverse-chronological timeline entries (`Looking for a fulltime Job` 2026 - Present; `MSc in Software Product Management and Business` at LUT University Aug 2026 - Jul 2028; `PMSCS` at Jahangirnagar University 2023-2025; `Internship` at A1QA 2023-2024; `Skill Improvement` 2022-2023; `BSc` at BRAC University 2017-2022). No SSC/HSC entries.
   - Dedicated `/cv` route with web CV layout, browser A4 print/PDF export, and `/api/cv` redirect route.
-  - Direct contact form (`actions/sendEmail.ts` + `email/contact-form-email.tsx` via Resend) with validation, toast feedback, and direct `sowmikshovon@gmail.com` fallback.
+  - Direct contact form (`actions/sendEmail.ts` + `email/contact-form-email.tsx` via Resend) with validation, inline status/alert feedback, and direct `sowmikshovon@gmail.com` fallback.
   - Light/dark theme toggle (`ThemeContextProvider` + `ThemeSwitch`) and active section navigation.
 - Geographic accuracy constraint: standardize location references to `Tampere, Finland`, `LUT University, Finland`, and `Finland & EU` (no Lahti or Helsinki references).
 - Truthfulness constraint: zero invented testimonials, employer endorsements, metrics, certifications, or commercial claims; every project title, stack tag, repository URL, and live URL must match verified facts.
@@ -66,9 +66,9 @@ Unlike generic single-track developer portfolios or abstract resume sites, this 
   - `public/acquisitions-api-devops.png` (Acquisitions API & CI/CD)
   - `public/test-automation-qa.png` (Automated QA & Test Suite)
   - `public/spotifyclone.png` (Spotify Full-Stack Clone)
-  - `public/advport.png` (Advanced Portfolio)
-  - `public/parkingappiot.jpg` (IoT Parking Manager)
-  - `public/anime_vault.png` (Anime Vault)
+  - `public/advport.webp` (Advanced Portfolio)
+  - `public/parkingappiot.webp` (IoT Parking Manager)
+  - `public/anime_vault.webp` (Anime Vault)
   - `public/terport.png` (Terminal Portfolio)
 - 4 live project deployments (`spotify-clone-seven-tau.vercel.app`, `sowmik-portfolio-nextjs.vercel.app`, `anime-vault-peach.vercel.app`, `sowmikshovon.github.io/portfolio_terminal/`) and 9 GitHub repositories under `github.com/sowmikshovon`.
 - Absences that must not be fabricated: no client testimonials, no salary figures, no synthetic user counts or uptime percentages, and no work experience beyond the A1QA internship and documented projects/degrees.

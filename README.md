@@ -10,7 +10,7 @@ Live demo: [sowmik-portfolio-nextjs.vercel.app](https://sowmik-portfolio-nextjs.
 
 - **Portfolio (`/`)**: Introduction, About, filterable Projects across Cloud & DevOps, QA & Backend, and Full-Stack & IoT, grouped Skills across four core engineering domains, Experience & Education timeline, and a Server Action contact form powered by Resend.
 - **Web CV (`/cv`)**: Print-ready A4 web CV with one-click print and PDF export support.
-- **CV Download Redirect (`/api/cv`)**: Dynamic `307` redirect endpoint (`force-dynamic`, `Cache-Control: no-store, max-age=0`) resolving `NEXT_PUBLIC_CV_URL` or `cvConfig.externalUrl` to a direct download link, with fallback to `/SowmikShovonKarmakarCV.pdf`.
+- **CV Download Redirect (`/api/cv`)**: Dynamic `307` redirect endpoint (`force-dynamic`, `Cache-Control: no-store, max-age=0`) resolving `CV_URL` (or `NEXT_PUBLIC_CV_URL`) to a direct download link, with fallback to `/SowmikShovonKarmakarCV.pdf`.
 - **Theme Persistence & Accessibility**: Pre-paint theme detection (light/dark) with `localStorage` persistence, reduced-motion support, keyboard navigation, and accessible contrast across light and dark surfaces.
 
 ---
@@ -36,9 +36,12 @@ Live demo: [sowmik-portfolio-nextjs.vercel.app](https://sowmik-portfolio-nextjs.
    # Required for the contact form Server Action (actions/sendEmail.ts)
    RESEND_API_KEY=re_your_api_key
 
-   # Optional: Override the CV download URL used by /api/cv
+   # Optional: Override contact form recipient email (defaults to sowmikmitv@gmail.com)
+   # CONTACT_TO_EMAIL=sowmikshovon@gmail.com
+
+   # Optional: Override the CV download URL used by /api/cv at runtime
    # Supports Google Drive, Dropbox, direct HTTPS PDF URLs, or a local /path.pdf
-   NEXT_PUBLIC_CV_URL=https://drive.google.com/file/d/10Eeuk0-Sefn8RYVn4oB3ggZg-BI24QRs/view?usp=drive_link
+   CV_URL=https://drive.google.com/file/d/10Eeuk0-Sefn8RYVn4oB3ggZg-BI24QRs/view?usp=drive_link
    ```
 
 3. Start the development server:
@@ -78,5 +81,7 @@ Live demo: [sowmik-portfolio-nextjs.vercel.app](https://sowmik-portfolio-nextjs.
 1. Import the repository in the [Vercel Dashboard](https://vercel.com/new) using the default **Next.js** framework preset.
 2. Configure environment variables under **Project Settings -> Environment Variables**:
    - `RESEND_API_KEY` (required for contact form email delivery)
-   - `NEXT_PUBLIC_CV_URL` (optional custom CV redirect target for `/api/cv`)
-3. Deploy. Security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) are configured in `next.config.js`.
+   - `CONTACT_TO_EMAIL` (optional contact form recipient override)
+   - `CV_URL` (optional runtime CV redirect target for `/api/cv`)
+3. Enable a Vercel Firewall rate-limit rule on `POST /` to back up the built-in honeypot and per-instance IP limiter on the contact form.
+4. Deploy. Security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) are configured in `next.config.js`.

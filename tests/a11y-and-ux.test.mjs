@@ -148,13 +148,40 @@ test("A11y: theme-switch.tsx has type='button', aria-label, and pure CSS dark:hi
   assert.doesNotMatch(src, /\buseEffect\b/);
 });
 
-test("A11y & Touch: projects.tsx and skills.tsx use aria-pressed, omit tablist/tab, and use >= 40px filter touch targets", () => {
+test("A11y & Touch: FilterBar, projects.tsx, and skills.tsx use aria-pressed, omit tablist/tab, and use >= 40px filter touch targets", () => {
+  const filterBarSrc = readSource("components/filter-bar.tsx");
+  assert.match(
+    filterBarSrc,
+    /aria-pressed\s*=/,
+    "components/filter-bar.tsx should use aria-pressed on filter buttons"
+  );
+  assert.doesNotMatch(
+    filterBarSrc,
+    /role\s*=\s*["']tablist["']/,
+    "components/filter-bar.tsx must not use role=\"tablist\""
+  );
+  assert.doesNotMatch(
+    filterBarSrc,
+    /role\s*=\s*["']tab["']/,
+    "components/filter-bar.tsx must not use role=\"tab\""
+  );
+
+  const buttons = filterBarSrc.match(/<button[\s\S]*?<\/button>/g) ?? [];
+  assert.ok(buttons.length > 0, "components/filter-bar.tsx must render filter <button>s");
+  for (const btn of buttons) {
+    assert.match(
+      btn,
+      /\b(min-h-10|min-h-11|min-h-\[40px\]|min-h-\[44px\]|h-10|h-11)\b/,
+      "components/filter-bar.tsx filter button must have >= 40px height (min-h-10 / min-h-11)"
+    );
+  }
+
   for (const relPath of ["components/projects.tsx", "components/skills.tsx"]) {
     const src = readSource(relPath);
     assert.match(
       src,
-      /aria-pressed\s*=/,
-      `${relPath} should use aria-pressed on filter buttons`
+      /<FilterBar\b/,
+      `${relPath} should render the shared <FilterBar> component`
     );
     assert.doesNotMatch(
       src,
@@ -166,16 +193,6 @@ test("A11y & Touch: projects.tsx and skills.tsx use aria-pressed, omit tablist/t
       /role\s*=\s*["']tab["']/,
       `${relPath} must not use role="tab"`
     );
-
-    const buttons = src.match(/<button[\s\S]*?<\/button>/g) ?? [];
-    assert.ok(buttons.length > 0, `${relPath} must render filter <button>s`);
-    for (const btn of buttons) {
-      assert.match(
-        btn,
-        /\b(min-h-10|min-h-11|min-h-\[40px\]|min-h-\[44px\]|h-10|h-11)\b/,
-        `${relPath} filter button must have >= 40px height (min-h-10 / min-h-11)`
-      );
-    }
   }
 });
 
@@ -210,7 +227,7 @@ test("A11y & Layout: app/layout.tsx has skip link, MotionConfig reducedMotion='u
   );
 });
 
-test("CSS: app/globals.css sets prefers-reduced-motion, button cursor: pointer, @media print, ::selection, and caret-color", () => {
+test("CSS: app/globals.css sets prefers-reduced-motion, button cursor: pointer, @media print (.no-print only), ::selection, and caret-color", () => {
   const css = readSource("app/globals.css");
   assert.match(
     css,
@@ -219,6 +236,17 @@ test("CSS: app/globals.css sets prefers-reduced-motion, button cursor: pointer, 
   assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{/);
   assert.match(css, /\bbutton\b[^{]*\{[^}]*cursor:\s*pointer/i);
   assert.match(css, /@media\s+print\s*\{/);
+  const printBlock = css.slice(css.indexOf("@media print"));
+  assert.doesNotMatch(
+    printBlock,
+    /(?:^|[,{\s])header\s*[,{]/m,
+    "@media print must not hide bare <header> elements (breaks /cv header)"
+  );
+  assert.doesNotMatch(
+    printBlock,
+    /(?:^|[,{\s])footer\s*[,{]/m,
+    "@media print must not hide bare <footer> elements; use .no-print"
+  );
   assert.match(css, /::selection\s*\{/);
   assert.match(css, /\bcaret-color\s*:/);
 });
@@ -259,20 +287,18 @@ test("Forms & Feedback: contact.tsx has accessible labels, autoComplete='email',
   assert.match(src, /role\s*=\s*\{[^}]*["']alert["'][^}]*["']status["']|role\s*=\s*["'](?:status|alert)["']/);
 });
 
-test("Navigation: skills.tsx uses useSectionInView('Skills', <= 0.35)", () => {
-  const src = readSource("components/skills.tsx");
-  const match = src.match(
-    /useSectionInView\(\s*["']Skills["']\s*,\s*([0-9.]+)\s*\)/
-  );
-  assert.ok(
-    match,
-    "skills.tsx must pass explicit threshold to useSectionInView('Skills', ...)"
-  );
-  const threshold = Number(match[1]);
-  assert.ok(
-    Number.isFinite(threshold) && threshold <= 0.35,
-    `Expected Skills useSectionInView threshold <= 0.35, got ${match[1]}`
-  );
+test("Navigation: lib/hooks.ts uses threshold: 0 with rootMargin so tall sections like Projects highlight on mobile", () => {
+  const hooksSrc = readSource("lib/hooks.ts");
+  assert.match(hooksSrc, /\bthreshold:\s*0\b/);
+  assert.match(hooksSrc, /\brootMargin:\s*["'][^"']+["']/);
+  for (const relPath of ["components/projects.tsx", "components/skills.tsx"]) {
+    const src = readSource(relPath);
+    assert.match(
+      src,
+      /useSectionInView\(/,
+      `${relPath} must use useSectionInView`
+    );
+  }
 });
 
 test("Visibility: zero initial={{ opacity: 0 }} traps in section components", () => {

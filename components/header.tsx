@@ -5,16 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import clsx from "clsx";
 import { links } from "@/lib/data";
 import { headerCopy } from "@/lib/copy";
-import { useActiveSectionContext } from "@/context/active-section-context";
+import {
+  useActiveSection,
+  useActiveSectionActions,
+} from "@/context/active-section-context";
 import ThemeSwitch from "./theme-switch";
 
 export default function Header() {
   const pathname = usePathname();
-  const { activeSection, setActiveSection, setTimeOfLastClick } =
-    useActiveSectionContext();
+  const activeSection = useActiveSection();
+  const { setActiveSection, markNavClick } = useActiveSectionActions();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isHomePage = pathname === "/";
@@ -38,7 +40,7 @@ export default function Header() {
           href="/"
           onClick={() => {
             setActiveSection("Home");
-            setTimeOfLastClick(Date.now());
+            markNavClick();
             setMobileMenuOpen(false);
           }}
           className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)] sm:text-base"
@@ -63,14 +65,13 @@ export default function Header() {
                       href={href}
                       onClick={() => {
                         setActiveSection(link.name);
-                        setTimeOfLastClick(Date.now());
+                        markNavClick();
                       }}
-                      className={clsx(
-                        "relative inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors",
+                      className={`relative inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${
                         isActive
                           ? "text-[var(--accent-primary)]"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                      )}
+                      }`}
                     >
                       {link.name}
                       {isActive && (
@@ -93,12 +94,11 @@ export default function Header() {
               <li className="shrink-0">
                 <Link
                   href="/cv"
-                  className={clsx(
-                    "relative inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors",
+                  className={`relative inline-flex min-h-11 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${
                     isCvPage
                       ? "text-[var(--accent-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  )}
+                  }`}
                 >
                   {headerCopy.cvLinkLabel}
                   {isCvPage && (
@@ -122,12 +122,11 @@ export default function Header() {
             <Link
               href="/cv"
               onClick={() => setMobileMenuOpen(false)}
-              className={clsx(
-                "inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors",
+              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors ${
                 isCvPage
                   ? "bg-[var(--accent-tint)] text-[var(--accent-tint-ink)]"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-              )}
+              }`}
             >
               {headerCopy.cvLinkLabel}
             </Link>
@@ -173,15 +172,14 @@ export default function Header() {
                     href={href}
                     onClick={() => {
                       setActiveSection(link.name);
-                      setTimeOfLastClick(Date.now());
+                      markNavClick();
                       setMobileMenuOpen(false);
                     }}
-                    className={clsx(
-                      "flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors",
+                    className={`flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-[var(--accent-tint)] text-[var(--accent-tint-ink)]"
                         : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-                    )}
+                    }`}
                   >
                     {link.name}
                   </Link>

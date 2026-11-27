@@ -1,17 +1,11 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Download,
-  Mail,
-  Printer,
-} from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { ArrowLeft, ArrowUpRight, Download, Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
+import PrintCvButton from "@/components/print-cv-button";
 import { cvConfig, cvProfile } from "@/lib/cv-data";
 import { cvPageCopy } from "@/lib/copy";
+import { profile } from "@/lib/data";
 
 function CvSectionTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -37,14 +31,7 @@ export default function CvPage() {
         </Link>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-          >
-            <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{cvPageCopy.printButton}</span>
-          </button>
+          <PrintCvButton />
 
           <a
             href="/api/cv"
@@ -90,8 +77,8 @@ export default function CvPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 underline decoration-[var(--border-control)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
               >
-                <FaLinkedin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>linkedin.com/in/sowmikshovon</span>
+                <LinkedInIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>{profile.linkedinDisplay}</span>
               </a>
               <a
                 href={cvProfile.github}
@@ -99,8 +86,8 @@ export default function CvPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 underline decoration-[var(--border-control)] underline-offset-4 transition-colors hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
               >
-                <FaGithub className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>github.com/sowmikshovon</span>
+                <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>{profile.githubDisplay}</span>
               </a>
             </div>
           </header>
@@ -110,7 +97,7 @@ export default function CvPage() {
               <CvSectionTitle>
                 <span id="cv-summary-heading">{cvPageCopy.sections.summary}</span>
               </CvSectionTitle>
-              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)] text-pretty print:max-w-none print:text-xs print:text-[#37443F]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] text-pretty print:text-xs print:text-[#37443F]">
                 {cvProfile.summary}
               </p>
             </section>

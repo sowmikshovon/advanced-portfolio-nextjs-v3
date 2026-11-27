@@ -1,24 +1,15 @@
 import React from "react";
-import clsx from "clsx";
 
 type SectionHeadingProps = {
   children: React.ReactNode;
   id?: string;
-  className?: string;
 };
 
-export default function SectionHeading({
-  children,
-  id,
-  className,
-}: SectionHeadingProps) {
+export default function SectionHeading({ children, id }: SectionHeadingProps) {
   return (
     <h2
       id={id}
-      className={clsx(
-        "font-display text-[clamp(1.625rem,2.6vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)] text-balance mb-6 sm:mb-8",
-        className
-      )}
+      className="font-display text-[clamp(1.625rem,2.6vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)] text-balance mb-6 sm:mb-8"
     >
       {children}
     </h2>

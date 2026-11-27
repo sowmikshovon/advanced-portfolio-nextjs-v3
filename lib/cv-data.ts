@@ -1,6 +1,7 @@
 import {
   cvConfig,
   educationData,
+  profile,
   projectsData,
   skillCategories,
 } from "./data";
@@ -38,7 +39,7 @@ export function resolveDirectCvUrl(rawUrl?: string): string {
     const fileIdMatch = parsed.pathname.match(/\/file\/d\/([^/]+)/);
     const driveId = fileIdMatch?.[1] ?? parsed.searchParams.get("id");
     if (driveId) {
-      return `https://drive.google.com/uc?export=download&id=${driveId}`;
+      return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`;
     }
   }
 
@@ -57,15 +58,13 @@ const tertiaryEducationTitles = new Set([
 ]);
 
 export const cvProfile = {
-  name: "Sowmik Shovon Karmakar",
+  name: profile.name,
   headline:
     "Software, Cloud, DevOps & QA Automation Engineer | MSc at LUT University",
-  location: "Tampere, Finland · Open to Finland & EU",
-  availability:
-    "MSc at LUT University (Aug 2026 - Jul 2028) · Open to roles in Finland & EU",
-  email: "sowmikshovon@gmail.com",
-  linkedin: "https://linkedin.com/in/sowmikshovon",
-  github: "https://github.com/sowmikshovon",
+  location: `${profile.location} · Open to Finland & EU`,
+  email: profile.email,
+  linkedin: profile.linkedin,
+  github: profile.github,
   summary:
     "Software, Cloud, DevOps, and QA Automation engineer pursuing an MSc (Tech) in Software Product Management and Business at LUT University in Finland (Aug 2026 - Jul 2028). Holds an MSc in Computer Science (PMSCS) from Jahangirnagar University, a BSc in Computer Science from BRAC University, and QA automation internship experience at A1QA. Works across Azure AKS and Terraform infrastructure, CI/CD pipelines, automated test frameworks, and full-stack TypeScript web applications for engineering teams in Finland and the EU.",
   coreCompetencies: [

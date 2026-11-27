@@ -98,15 +98,6 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
 @media print {
   @page {
     size: A4;
@@ -142,9 +133,7 @@ button {
     -webkit-print-color-adjust: exact;
   }
 
-  .no-print,
-  header,
-  footer {
+  .no-print {
     display: none !important;
   }
 }

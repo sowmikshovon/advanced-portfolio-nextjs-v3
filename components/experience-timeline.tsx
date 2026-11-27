@@ -29,7 +29,7 @@ const entryStyles: Record<
 };
 
 export default function ExperienceTimeline() {
-  const { ref } = useSectionInView("Education", 0.15);
+  const { ref } = useSectionInView("Education");
 
   return (
     <section

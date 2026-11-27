@@ -1,19 +1,33 @@
-import { useActiveSectionContext } from "@/context/active-section-context";
-import { useInView } from "react-intersection-observer";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useActiveSectionActions } from "@/context/active-section-context";
 import type { SectionName } from "./types";
 
-export function useSectionInView(sectionName: SectionName, threshold = 0.75) {
-  const { ref, inView } = useInView({
-    threshold,
-  });
-  const { setActiveSection, timeOfLastClick } = useActiveSectionContext();
+export function useSectionInView(sectionName: SectionName) {
+  const ref = useRef<HTMLElement | null>(null);
+  const { setActiveSection, getTimeOfLastClick } = useActiveSectionActions();
 
   useEffect(() => {
-    if (inView && Date.now() - timeOfLastClick > 1000) {
-      setActiveSection(sectionName);
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      return;
     }
-  }, [inView, setActiveSection, timeOfLastClick, sectionName]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting && Date.now() - getTimeOfLastClick() > 1000) {
+          setActiveSection(sectionName);
+        }
+      },
+      {
+        threshold: 0,
+        rootMargin: "-40% 0px -55% 0px",
+      }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [sectionName, setActiveSection, getTimeOfLastClick]);
 
   return {
     ref,

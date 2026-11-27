@@ -208,7 +208,7 @@ Pages sit inside a centered single-column architectural container (`max-w-[72rem
 - **Content Grids:** Projects (`grid-cols-1 md:grid-cols-2 gap-6`) and Skills (`grid-cols-1 md:grid-cols-2 gap-5`, expanding to full width when filtered to a single domain).
 - **Timeline & Contact:** Experience timeline uses a 2-column grid (`grid-cols-1 sm:grid-cols-[200px_1fr]`) with continuous `1px` top and bottom row dividers; Contact splits `lg:grid-cols-[1fr_1.35fr]` (`gap-8`).
 - **Breakpoints:** `sm` (`640px`), `md` (`768px` — switches mobile menu drawer to full horizontal desktop navigation), `lg` (`1024px` — activates asymmetric hero and contact splits and 4-column Discipline Matrix).
-- **A4 Print Layout (`/cv`):** `@page { size: A4; margin: 12mm 14mm; }` hides `.no-print`, `<header>`, and `<footer>`, flattens card borders and radii (`print:border-0 print:rounded-none`), and arranges competencies, featured projects, and technical skills in 2-column print grids with `break-inside: avoid`.
+- **A4 Print Layout (`/cv`):** `@page { size: A4; margin: 12mm 14mm; }` hides `.no-print`, flattens card borders and radii (`print:border-0 print:rounded-none`), and arranges competencies, featured projects, and technical skills in 2-column print grids with `break-inside: avoid`.
 
 ## Elevation & Depth
 

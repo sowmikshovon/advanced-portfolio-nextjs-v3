@@ -5,7 +5,6 @@ import {
   Source_Sans_3,
 } from "next/font/google";
 import { MotionConfig } from "framer-motion";
-import { Toaster } from "react-hot-toast";
 import ThemeContextProvider from "@/context/theme-context";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Header from "@/components/header";
@@ -65,17 +64,6 @@ export default function RootLayout({
                 <div className="flex-1">{children}</div>
                 <Footer />
               </div>
-              <Toaster
-                position="top-right"
-                containerStyle={{ top: 72 }}
-                toastOptions={{
-                  style: {
-                    background: "var(--bg-surface)",
-                    color: "var(--text-primary)",
-                    border: "1px solid var(--border-subtle)",
-                  },
-                }}
-              />
             </MotionConfig>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>

@@ -1,58 +1,74 @@
 "use client";
 
-import React, { useState, createContext, useContext } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { SectionName } from "@/lib/types";
-import type { ProjectCategory } from "@/lib/data";
 
 type ActiveSectionContextProviderProps = {
   children: React.ReactNode;
 };
 
-type ActiveSectionContextType = {
-  activeSection: SectionName;
+type ActiveSectionActionsContextType = {
   setActiveSection: React.Dispatch<React.SetStateAction<SectionName>>;
-  timeOfLastClick: number;
-  setTimeOfLastClick: React.Dispatch<React.SetStateAction<number>>;
-  projectCategory: "All" | ProjectCategory;
-  setProjectCategory: React.Dispatch<
-    React.SetStateAction<"All" | ProjectCategory>
-  >;
+  markNavClick: () => void;
+  getTimeOfLastClick: () => number;
 };
 
-export const ActiveSectionContext =
-  createContext<ActiveSectionContextType | null>(null);
+const ActiveSectionStateContext = createContext<SectionName | null>(null);
+const ActiveSectionActionsContext =
+  createContext<ActiveSectionActionsContextType | null>(null);
 
 export default function ActiveSectionContextProvider({
   children,
 }: ActiveSectionContextProviderProps) {
   const [activeSection, setActiveSection] = useState<SectionName>("Home");
-  const [timeOfLastClick, setTimeOfLastClick] = useState(0);
-  const [projectCategory, setProjectCategory] = useState<
-    "All" | ProjectCategory
-  >("All");
+  const timeOfLastClickRef = useRef(0);
+
+  const markNavClick = useCallback(() => {
+    timeOfLastClickRef.current = Date.now();
+  }, []);
+
+  const getTimeOfLastClick = useCallback(() => timeOfLastClickRef.current, []);
+
+  const actions = useMemo(
+    () => ({
+      setActiveSection,
+      markNavClick,
+      getTimeOfLastClick,
+    }),
+    [markNavClick, getTimeOfLastClick]
+  );
 
   return (
-    <ActiveSectionContext.Provider
-      value={{
-        activeSection,
-        setActiveSection,
-        setTimeOfLastClick,
-        timeOfLastClick,
-        projectCategory,
-        setProjectCategory,
-      }}
-    >
-      {children}
-    </ActiveSectionContext.Provider>
+    <ActiveSectionActionsContext.Provider value={actions}>
+      <ActiveSectionStateContext.Provider value={activeSection}>
+        {children}
+      </ActiveSectionStateContext.Provider>
+    </ActiveSectionActionsContext.Provider>
   );
 }
 
-export function useActiveSectionContext() {
-  const context = useContext(ActiveSectionContext);
-
+export function useActiveSection(): SectionName {
+  const context = useContext(ActiveSectionStateContext);
   if (context === null) {
     throw new Error(
-      "useActiveSectionContext must be used within an ActiveSectionContextProvider"
+      "useActiveSection must be used within an ActiveSectionContextProvider"
+    );
+  }
+  return context;
+}
+
+export function useActiveSectionActions(): ActiveSectionActionsContextType {
+  const context = useContext(ActiveSectionActionsContext);
+  if (context === null) {
+    throw new Error(
+      "useActiveSectionActions must be used within an ActiveSectionContextProvider"
     );
   }
   return context;

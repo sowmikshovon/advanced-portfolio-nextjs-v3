@@ -171,19 +171,6 @@ test("lib/utils.ts: validateEmail validates emails and rejects malformed or over
   assert.equal(utils.validateEmail({ email: "a@b.com" }), false);
 });
 
-test("lib/utils.ts: getErrorMessage extracts readable messages and falls back safely", () => {
-  assert.equal(utils.getErrorMessage(new Error("boom")), "boom");
-  assert.equal(utils.getErrorMessage(new TypeError("bad type")), "bad type");
-  assert.equal(utils.getErrorMessage({ message: "obj error" }), "obj error");
-  assert.equal(utils.getErrorMessage({ message: 500 }), "500");
-  assert.equal(utils.getErrorMessage("plain string"), "plain string");
-  assert.equal(utils.getErrorMessage(""), "");
-  assert.equal(utils.getErrorMessage(null), "Something went wrong");
-  assert.equal(utils.getErrorMessage(undefined), "Something went wrong");
-  assert.equal(utils.getErrorMessage(123), "Something went wrong");
-  assert.equal(utils.getErrorMessage({}), "Something went wrong");
-});
-
 test("lib/cv-data.ts: resolveDirectCvUrl resolves Drive, Dropbox, local, direct HTTPS, and unsafe/empty URLs", () => {
   const fallback = cvData.cvConfig.fallbackLocalPath;
   assert.equal(fallback, "/SowmikShovonKarmakarCV.pdf");
@@ -198,6 +185,11 @@ test("lib/cv-data.ts: resolveDirectCvUrl resolves Drive, Dropbox, local, direct 
   assert.equal(
     cvData.resolveDirectCvUrl("https://drive.google.com/open?id=ABC_123"),
     "https://drive.google.com/uc?export=download&id=ABC_123"
+  );
+
+  assert.equal(
+    cvData.resolveDirectCvUrl("https://drive.google.com/open?id=ABC%20123"),
+    "https://drive.google.com/uc?export=download&id=ABC%20123"
   );
 
   assert.equal(

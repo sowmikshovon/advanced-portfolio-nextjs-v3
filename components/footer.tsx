@@ -19,6 +19,8 @@ export default function Footer() {
             </Link>
             <a
               href="/api/cv"
+              target="_blank"
+              rel="noopener noreferrer"
               download={cvConfig.downloadFilename}
               className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)] hover:underline"
             >

@@ -5,21 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Download, FileText } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { cvConfig } from "@/lib/data";
 import { domainPillars, heroCopy, type DomainPillar } from "@/lib/copy";
 import { useSectionInView } from "@/lib/hooks";
-import { useActiveSectionContext } from "@/context/active-section-context";
+import { useActiveSectionActions } from "@/context/active-section-context";
+import { useProjectFilterContext } from "@/context/project-filter-context";
 
 export default function Hero() {
-  const { ref } = useSectionInView("Home", 0.35);
-  const { setActiveSection, setTimeOfLastClick, setProjectCategory } =
-    useActiveSectionContext();
+  const { ref } = useSectionInView("Home");
+  const { setActiveSection, markNavClick } = useActiveSectionActions();
+  const { setProjectCategory } = useProjectFilterContext();
   const prefersReducedMotion = useReducedMotion();
 
   const handlePillarClick = useCallback(
     (pillar: DomainPillar) => {
-      setTimeOfLastClick(Date.now());
+      markNavClick();
       if (pillar.filterCategory) {
         setProjectCategory(pillar.filterCategory);
         setActiveSection("Projects");
@@ -35,7 +36,7 @@ export default function Hero() {
         });
       }
     },
-    [prefersReducedMotion, setActiveSection, setProjectCategory, setTimeOfLastClick]
+    [prefersReducedMotion, setActiveSection, setProjectCategory, markNavClick]
   );
 
   return (
@@ -71,7 +72,7 @@ export default function Hero() {
               href="#contact"
               onClick={() => {
                 setActiveSection("Contact");
-                setTimeOfLastClick(Date.now());
+                markNavClick();
               }}
               className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-primary-hover)] dark:text-[#09131C]"
             >
@@ -89,6 +90,8 @@ export default function Hero() {
 
             <a
               href="/api/cv"
+              target="_blank"
+              rel="noopener noreferrer"
               download={cvConfig.downloadFilename}
               className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
             >
@@ -104,7 +107,7 @@ export default function Hero() {
                 aria-label={heroCopy.linkedinLabel}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               >
-                <FaLinkedinIn className="h-4 w-4" aria-hidden="true" />
+                <LinkedInIcon className="h-4 w-4" />
               </a>
 
               <a
@@ -114,7 +117,7 @@ export default function Hero() {
                 aria-label={heroCopy.githubLabel}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               >
-                <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+                <GitHubIcon className="h-[18px] w-[18px]" />
               </a>
             </div>
           </div>

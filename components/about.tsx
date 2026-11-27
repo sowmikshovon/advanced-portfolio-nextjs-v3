@@ -6,7 +6,7 @@ import { aboutCopy } from "@/lib/copy";
 import { useSectionInView } from "@/lib/hooks";
 
 export default function About() {
-  const { ref } = useSectionInView("About", 0.35);
+  const { ref } = useSectionInView("About");
 
   return (
     <section
